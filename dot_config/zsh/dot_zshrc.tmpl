@@ -47,6 +47,10 @@ if (($+commands[fzf])); then
   eval "$(fzf --zsh)"
 fi
 
+if (($+commands[mise])); then
+  eval "$(mise activate zsh)"
+fi
+
 {{- if eq .chezmoi.os "darwin" }}
 if [[ -x /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
