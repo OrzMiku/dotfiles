@@ -1,6 +1,7 @@
 typeset -U path
 path=(
-  "$HOME/.local/share/npm/bin"
+  "${XDG_DATA_HOME:-$HOME/.local/share}/bob/nvim-bin"
+  "${XDG_DATA_HOME:-$HOME/.local/share}/npm/bin"
   "$HOME/.local/bin"
   "$HOME/.comagic/bin"
   "$HOME/.opencode/bin"
@@ -11,10 +12,6 @@ export VISUAL=nvim
 export EDITOR=nvim
 export PAGER=less
 export EDITOR_SCHEME=neovim
-
-if [[ -r "$HOME/.local/share/bob/env/env.sh" ]]; then
-  source "$HOME/.local/share/bob/env/env.sh"
-fi
 
 if [[ -r "$HOME/.cargo/env" ]]; then
   source "$HOME/.cargo/env"

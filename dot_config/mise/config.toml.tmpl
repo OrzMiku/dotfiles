@@ -1,0 +1,46 @@
+[tools]
+ast-grep = "latest"
+bitwarden = "latest"
+bob = "latest"
+btop = "latest"
+chezmoi = "latest"
+direnv = "latest"
+eza = "latest"
+fastfetch = "latest"
+fd = "latest"
+fzf = "latest"
+gh = "latest"
+git-lfs = "latest"
+jq = "latest"
+ripgrep = "latest"
+starship = "latest"
+tmux = "latest"
+tree-sitter = "latest"
+uv = "latest"
+yazi = "latest"
+yq = "latest"
+zoxide = "latest"
+
+"aqua:Schniz/fnm" = "latest"
+"forgejo:mergiraf/mergiraf" = "latest"
+{{- if eq .chezmoi.os "darwin" }}
+docker-cli = "latest"
+{{- end }}
+
+[tasks.zsh-completions]
+run = """
+dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions"
+mkdir -p "$dir"
+mise completion zsh > "$dir/_mise"
+gh completion -s zsh > "$dir/_gh"
+uv generate-shell-completion zsh > "$dir/_uv"
+chezmoi completion zsh > "$dir/_chezmoi"
+"""
+{{- if eq .chezmoi.os "darwin" }}
+
+[tasks.brew-sync]
+run = "HOMEBREW_NO_AUTO_UPDATE=1 brew as-brew-user bundle install --file=${XDG_CONFIG_HOME:-$HOME/.config}/homebrew/Brewfile -v"
+
+[tasks.brew-clean]
+run = "HOMEBREW_NO_AUTO_UPDATE=1 brew as-brew-user bundle cleanup --file=${XDG_CONFIG_HOME:-$HOME/.config}/homebrew/Brewfile --force --zap -v"
+{{- end }}

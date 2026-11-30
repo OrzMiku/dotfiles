@@ -1,8 +1,8 @@
 # macOS only
 {{- if ne .chezmoi.os "darwin" }}
 .config/aerospace/
+.config/homebrew/
 .local/bin/start-mihomo.sh
-.config/nix-darwin/
 .config/rex/
 {{- end }}
 
