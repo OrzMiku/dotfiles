@@ -1,6 +1,5 @@
 typeset -U path
 path=(
-  "$XDG_DATA_HOME/bob/nvim-bin"
   "$XDG_DATA_HOME/npm/bin"
   "$HOME/.local/bin"
   "$HOME/.comagic/bin"
