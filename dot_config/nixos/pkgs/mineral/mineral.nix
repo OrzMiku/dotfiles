@@ -7,9 +7,22 @@
   cmake,
   pkg-config,
   alsa-lib,
+  alsa-plugins,
+  pipewire,
+  makeWrapper,
+  symlinkJoin,
   nasm,
   sqlite,
 }:
+let
+  alsaPluginDir = symlinkJoin {
+    name = "mineral-alsa-plugins";
+    paths = [
+      "${pipewire}/lib/alsa-lib"
+      "${alsa-plugins}/lib/alsa-lib"
+    ];
+  };
+in
 rustPlatform.buildRustPackage (final: {
   pname = "mineral";
   version = "0.6.1";
@@ -27,7 +40,8 @@ rustPlatform.buildRustPackage (final: {
     cmake
     pkg-config
     nasm
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ];
 
   buildInputs = [
     openssl
@@ -36,4 +50,9 @@ rustPlatform.buildRustPackage (final: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
 
   dontUseCmakeConfigure = true;
+
+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+    wrapProgram $out/bin/mineral \
+      --set-default ALSA_PLUGIN_DIR "${alsaPluginDir}"
+  '';
 })
