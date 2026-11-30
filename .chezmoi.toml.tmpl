@@ -1,6 +1,6 @@
 {{- $email := promptStringOnce . "email" "Email address" -}}
 {{- $username := promptStringOnce . "username" "Username" -}}
-{{- $useNpmMirror := promptBool "Use npm mirror (npmmirror.com)" false -}}
+{{- $useNpmMirror := promptBoolOnce . "useNpmMirror" "Use npm mirror (npmmirror.com)" false -}}
 
 encryption = "age"
 

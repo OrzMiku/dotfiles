@@ -1,4 +1,4 @@
-HISTFILE=${ZDOTDIR:-$HOME}/.zsh_history
+HISTFILE="$ZDOTDIR/.zsh_history"
 HISTSIZE=10000
 SAVEHIST=10000
 setopt HIST_IGNORE_ALL_DUPS
@@ -8,19 +8,20 @@ bindkey -e
 autoload -Uz select-word-style
 select-word-style bash
 
+typeset -U fpath
+
 {{- if eq .chezmoi.os "darwin" }}
 export HOMEBREW_NO_AUTO_UPDATE=1
 if [[ -x /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
   if [[ -d "$HOMEBREW_PREFIX/share/zsh/site-functions" ]]; then
-    typeset -U fpath
     fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
   fi
 fi
 {{- end }}
 
 function zsh_pm_init() {
-  local antidote_dir="${ZDOTDIR:-$HOME}/.antidote"
+  local antidote_dir="$ZDOTDIR/.antidote"
   if [[ -d "$antidote_dir" ]]; then
     return 0
   fi
@@ -28,29 +29,31 @@ function zsh_pm_init() {
 }
 
 () {
-  local antidote_dir="${ZDOTDIR:-$HOME}/.antidote"
+  local antidote_dir="$ZDOTDIR/.antidote"
   if [[ -r "$antidote_dir/antidote.zsh" ]]; then
     source "$antidote_dir/antidote.zsh"
     antidote load
   fi
 }
 
-if [[ -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions" ]]; then
-  typeset -U fpath
-  fpath=("${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions" $fpath)
+if [[ -d "$XDG_CACHE_HOME/zsh/completions" ]]; then
+  fpath=("$XDG_CACHE_HOME/zsh/completions" $fpath)
 fi
 
 autoload -Uz compinit
-mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
-compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/.zcompdump"
+mkdir -p "$XDG_CACHE_HOME/zsh"
+compinit -d "$XDG_CACHE_HOME/zsh/.zcompdump"
 zstyle ":completion:*" menu select
 
 alias ls="ls --color"
-alias ll='ls -l'
-alias la='ls -la'
+alias ll="ls -l"
+alias la="ls -la"
+{{- if eq .chezmoi.os "darwin" }}
 alias brew="brew as-brew-user"
-alias tl='trash-list'
-alias tr='trash-restore'
+{{- else if eq .chezmoi.os "linux" }}
+alias tl="trash-list"
+alias tr="trash-restore"
+{{- end }}
 
 if (($+commands[mise])); then
   eval "$(mise activate zsh)"
@@ -60,9 +63,6 @@ if (($+commands[direnv])); then
   eval "$(direnv hook zsh)"
 fi
 
-if [[ -d "${XDG_DATA_HOME:-$HOME/.local/share}/fnm" ]]; then
-  path=("${XDG_DATA_HOME:-$HOME/.local/share}/fnm" $path)
-fi
 if (($+commands[fnm])); then
   eval "$(fnm env --use-on-cd --shell zsh)"
 fi
