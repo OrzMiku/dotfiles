@@ -41,6 +41,7 @@
       "finetune"
       "chatgpt"
       "deepseek-harness"
+      "anki"
     ];
   };
 }
