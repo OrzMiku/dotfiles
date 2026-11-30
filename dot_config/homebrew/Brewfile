@@ -2,6 +2,7 @@ tap "abue-ammar/tinycast"
 tap "chen08209/tap"
 tap "d12frosted/emacs-plus"
 
+brew "btop"
 brew "colima"
 brew "mihomo"
 

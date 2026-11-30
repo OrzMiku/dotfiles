@@ -1,8 +1,10 @@
+[settings]
+task.run_auto_install = false
+
 [tools]
 ast-grep = "latest"
 bitwarden = "latest"
 bob = "latest"
-btop = "latest"
 chezmoi = "latest"
 direnv = "latest"
 eza = "latest"
@@ -23,7 +25,9 @@ zoxide = "latest"
 
 "aqua:Schniz/fnm" = "latest"
 "forgejo:mergiraf/mergiraf" = "latest"
-{{- if eq .chezmoi.os "darwin" }}
+{{- if eq .chezmoi.os "linux" }}
+btop = "latest"
+{{- else if eq .chezmoi.os "darwin" }}
 docker-cli = "latest"
 {{- end }}
 
