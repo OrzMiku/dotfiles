@@ -1,0 +1,16 @@
+syntax on
+set termguicolors
+colorscheme wildcharm
+set number
+set list
+set listchars=tab:»\ ,trail:·,extends:›,precedes:‹,nbsp:␣
+set undofile
+set expandtab
+set softtabstop=2
+set shiftwidth=2
+set shiftround
+set smartindent
+set ignorecase
+set smartcase
+set splitbelow
+set splitright
