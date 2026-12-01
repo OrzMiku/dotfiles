@@ -1,9 +1,8 @@
-font-family=Maple Mono NF CN
-font-family=Fira Code
+font-family=monospace
 theme=light:Catppuccin Latte,dark:Catppuccin Mocha
+{{- if eq .chezmoi.os "darwin" }}
 background-opacity=0.85
 background-opacity-cells=true
-{{- if eq .chezmoi.os "darwin" }}
 background-blur=macos-glass-regular
 shell-integration-features=sudo
 macos-option-as-alt=true
