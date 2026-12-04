@@ -1,10 +1,11 @@
-tap "abue-ammar/tinycast"
-tap "chen08209/tap"
-tap "d12frosted/emacs-plus"
+tap "abue-ammar/tinycast", trusted: true
+tap "chen08209/tap", trusted: true
+tap "d12frosted/emacs-plus", trusted: true
 
 brew "btop"
 brew "colima"
 brew "mihomo"
+brew "wget"
 
 cask "anki"
 cask "antigravity-cli"
@@ -28,6 +29,7 @@ cask "tinycast"
 cask "utm"
 cask "visual-studio-code"
 cask "wechat"
+cask "onlyoffice"
 
 cask "font-lxgw-neoxihei"
 cask "font-lxgw-wenkai"
