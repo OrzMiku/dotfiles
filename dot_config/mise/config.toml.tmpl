@@ -2,6 +2,11 @@
 task.run_auto_install = false
 
 [tools]
+{{- if eq .chezmoi.os "linux" }}
+btop = "latest"
+{{- else if eq .chezmoi.os "darwin" }}
+docker-cli = "latest"
+{{- end }}
 ast-grep = "latest"
 bitwarden = "latest"
 chezmoi = "latest"
@@ -22,14 +27,9 @@ uv = "latest"
 yazi = "latest"
 yq = "latest"
 zoxide = "latest"
-
 "aqua:Schniz/fnm" = "latest"
 "forgejo:mergiraf/mergiraf" = "latest"
-{{- if eq .chezmoi.os "linux" }}
-btop = "latest"
-{{- else if eq .chezmoi.os "darwin" }}
-docker-cli = "latest"
-{{- end }}
+pi = "latest"
 
 [tasks.zsh-completions]
 run = """
