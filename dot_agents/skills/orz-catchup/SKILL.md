@@ -1,6 +1,6 @@
 ---
 name: orz-catchup
-description: 同步进展
+description: 汇报当前进展
 ---
 
 从我上次参与的地方说起：有什么变化，哪些已确认，还有什么没解决。跳过操作流水账。

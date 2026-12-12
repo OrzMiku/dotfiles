@@ -1,6 +1,6 @@
 ---
 name: orz-execute
-description: 执行
+description: 按方案执行
 ---
 
 先找出我确认过范围和影响的那句话。“按方案做”“开始干吧”只表示选好了方案，不算确认。

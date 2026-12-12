@@ -1,6 +1,6 @@
 ---
 name: orz-eval
-description: 对照实测
+description: 实测对比方案
 ---
 
 先说好跟谁比、好多少才值得换、哪些地方不能变差。没指定对照，就跟现在的做法比。

@@ -1,6 +1,6 @@
 ---
 name: orz-challenge
-description: 挑错
+description: 找反例挑错
 ---
 
 先别改。挑最容易被忽略的情况，试着推翻结论或让结果出错。
