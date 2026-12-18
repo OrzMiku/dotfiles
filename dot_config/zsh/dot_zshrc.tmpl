@@ -48,9 +48,7 @@ zstyle ":completion:*" menu select
 alias ls="ls --color"
 alias ll="ls -l"
 alias la="ls -la"
-{{- if eq .chezmoi.os "darwin" }}
-alias brew="brew as-brew-user"
-{{- else if eq .chezmoi.os "linux" }}
+{{- if eq .chezmoi.os "linux" }}
 alias tl="trash-list"
 alias tr="trash-restore"
 {{- end }}
@@ -78,3 +76,5 @@ fi
 if (($+commands[fzf])); then
   eval "$(fzf --zsh)"
 fi
+
+[[ -f ".localrc.zsh" ]] && source .localrc.zsh

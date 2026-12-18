@@ -43,8 +43,8 @@ chezmoi completion zsh > "$dir/_chezmoi"
 {{- if eq .chezmoi.os "darwin" }}
 
 [tasks.brew-sync]
-run = "HOMEBREW_NO_AUTO_UPDATE=1 brew as-brew-user bundle install --file=${XDG_CONFIG_HOME:-$HOME/.config}/homebrew/Brewfile -v"
+run = "HOMEBREW_NO_AUTO_UPDATE=1 brew bundle install --file=${XDG_CONFIG_HOME:-$HOME/.config}/homebrew/Brewfile -v"
 
 [tasks.brew-clean]
-run = "HOMEBREW_NO_AUTO_UPDATE=1 brew as-brew-user bundle cleanup --file=${XDG_CONFIG_HOME:-$HOME/.config}/homebrew/Brewfile --force --zap -v"
+run = "HOMEBREW_NO_AUTO_UPDATE=1 brew bundle cleanup --file=${XDG_CONFIG_HOME:-$HOME/.config}/homebrew/Brewfile --force --zap -v"
 {{- end }}
