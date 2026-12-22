@@ -20,6 +20,7 @@ cask "tinycast"
 cask "utm"
 cask "visual-studio-code"
 cask "onlyoffice"
+cask "stats"
 
 cask "font-lxgw-neoxihei"
 cask "font-lxgw-wenkai"
