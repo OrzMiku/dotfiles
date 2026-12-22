@@ -77,4 +77,4 @@ if (($+commands[fzf])); then
   eval "$(fzf --zsh)"
 fi
 
-[[ -f ".localrc.zsh" ]] && source .localrc.zsh
+[[ -r "$ZDOTDIR/.localrc.zsh" ]] && source "$ZDOTDIR/.localrc.zsh"
