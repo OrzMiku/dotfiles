@@ -1,4 +1,4 @@
-prefix="~/.local/share/npm"
+prefix="${XDG_DATA_HOME}/npm"
 {{- if .useNpmMirror }}
 registry=https://registry.npmmirror.com
 {{- end }}
