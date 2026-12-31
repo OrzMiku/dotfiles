@@ -48,10 +48,6 @@ zstyle ":completion:*" menu select
 alias ls="ls --color"
 alias ll="ls -l"
 alias la="ls -la"
-{{- if eq .chezmoi.os "linux" }}
-alias tl="trash-list"
-alias tr="trash-restore"
-{{- end }}
 
 if (($+commands[mise])); then
   eval "$(mise activate zsh)"
