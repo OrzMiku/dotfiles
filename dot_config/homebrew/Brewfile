@@ -2,7 +2,6 @@ tap "chen08209/tap", trusted: true
 tap "d12frosted/emacs-plus", trusted: true
 
 brew "btop"
-brew "colima"
 brew "mihomo"
 brew "wget"
 
@@ -11,6 +10,7 @@ cask "emacs-plus-app"
 cask "finetune"
 cask "ghostty"
 cask "helium-browser"
+cask "kiri"
 cask "linearmouse"
 cask "macpacker"
 cask "macshot"
