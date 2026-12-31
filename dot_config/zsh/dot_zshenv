@@ -10,7 +10,6 @@ path=(
   "$PNPM_HOME/bin"
   "$HOME/.local/bin"
   "$HOME/.comagic/bin"
-  "$HOME/.opencode/bin"
   $path
 )
 
